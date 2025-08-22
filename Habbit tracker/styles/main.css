@@ -1,0 +1,382 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Comfortaa", serif;
+    margin: 0;
+    background-color: #F3F6FD;
+    font-weight: 400;
+    font-size: 14px;
+}
+
+h1, h2, h3, h4, h5 {
+    margin: 0;
+}
+
+button, input {
+    border: none;
+    background: none;
+}
+
+/* panel */
+
+.app {
+    display: flex;
+}
+
+.panel {
+    padding: 28px 40px;
+    display: flex;
+    flex-direction: column;
+    max-width: 123px;
+
+}
+
+.logo {
+    width: 66px;
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    margin-bottom: 48px;
+}
+
+.logo__title {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 20px;
+}
+
+.menu__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+    margin-bottom: 25px;
+    width: 66px;
+    align-items: center;
+}
+
+.menu__add {
+    display: flex;
+    flex-direction: column;
+    width: 66px;
+    align-items: center;
+}
+
+.menu__item{
+    background: #FFFFFF;
+    box-shadow: 0px 8px 14px rgba(62, 107, 224, 0.12);
+    border-radius: 14px;
+    
+}
+
+.menu__item,
+.menu__addBtn {
+    padding: 11px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition-duration: 0.3s;
+
+    cursor: pointer;
+
+}
+
+.menu__addBtn {
+    border: 1px solid #CAD5FF;
+    border-radius: 14px;
+    background-color: #FFFFFF;
+    
+}
+
+.menu__item-active,
+.menu__item:hover {
+    background: #5051F9;
+    box-shadow: 0px 8px 14px rgba(62, 107, 224, 0.12);
+    border-radius: 14px;  
+}
+
+.menu__item-active img,
+.menu__item:hover img,
+.icon-active img,
+.icon:hover img {
+    filter: brightness(0) invert(1);
+}
+
+.menu__addBtn:hover {
+    background: #B8B8FF;
+}
+
+/* Main content */
+
+.content {
+    padding: 45px;
+    width: calc(100% - 123px);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.header__title {
+    font-size: 30px;
+    line-height: 33px;
+}
+
+.progress {
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.progress__text {
+    display: flex;
+    justify-content: space-between;
+}
+
+.progress__name {
+    line-height: 16px;
+    color: #232360;
+}
+
+.progress__percent {
+    font-size: 12px;
+    line-height: 13px;
+    color: #768396;
+}
+
+.progress__bar {
+    position: relative;
+    margin-top: 12px;
+    width: 100%;
+    height: 5px;
+    background: #E6E9ED;
+    border-radius: 4px;
+    
+}
+
+.progress__cover-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: all 0.5s;
+    /* width: 80%; */
+    height: 5px;
+    background: #5051F9;
+    border-radius: 4px;
+}
+
+.habbit {
+    background: #FFFFFF;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+
+    margin-bottom: 19px;
+}
+
+.habbit__day {
+    background: #FBFAFF;
+    border-radius: 10px 0 0 10px;
+    border-right: 1px solid #E7EBFB;
+
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 16px;
+
+    padding: 20px 40px;
+}
+
+.habbit__comment {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 18px;
+
+    padding: 20px 25px;
+}
+
+.habbit__delete {
+    margin-left: auto;
+    margin-right: 15px;
+    cursor: pointer;
+}
+
+.habbit__delete:hover {
+    border: 1px solid #CAD5FF;;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+
+.habbit__day {
+    min-width: 150px;
+}
+
+.habbit__form {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    padding: 0 5px 0 25px; 
+
+    justify-content: space-between;
+}
+
+input.error {
+    border: 1px solid red;
+}
+
+.input__icon {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E7EBFB;
+    border-radius: 9px;
+    padding: 12px 20px;
+
+    font-family: 'Comfortaa';
+    font-size: 14px;
+    line-height: 16px;
+    color: #8899A8;
+}
+
+.habbit__complete {
+    background: #EDECFE;
+    border-radius: 9px;
+
+    font-family: 'Comfortaa';
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 14px;
+    color: #5051F9;
+    cursor: pointer;
+
+    padding: 14px 32px;
+
+    transition-duration: 0.3s;
+}
+
+.habbit__complete:hover {
+    background: #B8B8FF;
+}
+
+/* popup menu */
+
+.cover {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-hidden {
+    display: none;
+}
+
+.popup {
+    position: relative;
+    background: #FFFFFF;
+    box-shadow: 0px 8px 14px 12px rgba(56, 56, 56, 0.05);
+    border-radius: 10px;
+    padding: 22px 24px 42px 24px;
+}
+
+.popup__title {
+    margin-bottom: 19px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 27px;
+    text-align: center;
+}
+
+.icon-label {
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 16px;
+    color: #768396;
+    text-align: center;
+    margin-bottom: 9px;
+}
+
+.icon-select {
+    display: flex;
+    justify-content: center;
+    column-gap: 25px;
+}
+
+.icon {
+    border: 1px solid #5051F9;
+    border-radius: 14px;
+    width: 46px;
+    height: 45px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    transition-duration: 0.3s;
+}
+
+.icon:hover,
+.icon-active {
+    background: #5051F9;
+    box-shadow: 0px 8px 14px rgba(62, 107, 224, 0.12);
+    border-radius: 14px;  
+}
+
+.popup__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.popup__form input {
+    height: 39px;
+    min-width: 380px;
+    font-family: 'Comfortaa';
+    background: #FFFFFF;
+    border: 1px solid #E7EBFB;
+    border-radius: 9px;
+    padding-left: 20px;
+    padding-block: 12px;
+}
+
+.popup__form::placeholder {
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 16px;
+    color: #8899A8;
+}
+
+.popup__form input + input {
+    margin-top: 9px;
+}
+
+.button {
+    margin-top: 17px;
+    max-width: 120px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup__close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    cursor: pointer;
+}
+
+
+
+
